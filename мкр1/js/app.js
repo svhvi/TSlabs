@@ -50,7 +50,7 @@ function renderBooks() {
       </div>
     </div>
   `).join('');
-}
+}   
 // Додавання / Редагування
 form.addEventListener('submit', (e) => {
     e.preventDefault();

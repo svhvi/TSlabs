@@ -17,19 +17,24 @@
 //   }
 // }
 
-class OrderService {
-    private logger = new Logger();
-
+class OrderS {
     processOrder(orderId: number): void {
         console.log(`Processing order #${orderId}`);
         this.logger.logAction(`Order ${orderId} has been processed`);
     }
 }
-class Logger {
+class LoggerS {
     logAction(message: string): void {
         const timestamp = new Date().toISOString();
         console.log(`[${timestamp}] LOG: ${message}`);
     }
+}
+
+class OrderService {
+    constructor(
+        private order: OrderS,
+        private logger : LoggerS
+    ) {}
 }
 
 // 2️⃣ Збереження та валідація:
