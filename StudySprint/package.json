@@ -1,5 +1,5 @@
 {
-  "name": "dinnergenie",
+  "name": "studysprint",
   "version": "1.0.0",
   "description": "Smart culinary assistant powered by Express and Ollama",
   "main": "server.js",

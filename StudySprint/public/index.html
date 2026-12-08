@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprint — Підготовка до теми</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <h1>StudySprint</h1>
+      <p class="slogan">Від хаосу в темі - до чіткого плану, карток і перевірки знань</p>
+    </header>
+
+    <section class="card form-card">
+      <form id="prep-form" autocomplete="off">
+        <div class="field-group">
+          <div class="label-row">
+            <label for="topic-input">Тема або конспект</label>
+            <label class="file-btn" for="file-input">
+              Завантажити файл (.txt, .md)
+              <input type="file" id="file-input" accept=".txt,.md,.csv,.json" hidden />
+            </label>
+          </div>
+          <textarea
+            id="topic-input"
+            rows="4"
+            placeholder="Введи тему або встав файл...."
+            required
+          ></textarea>
+          <small id="file-status" class="hint"></small>
+        </div>
+
+        <div class="field-group">
+          <label>Формат підготовки</label>
+          <div id="format-group" class="chip-row">
+            <button type="button" class="chip active" data-value="Іспит">Іспит</button>
+            <button type="button" class="chip" data-value="Співбесіда">Співбесіда</button>
+            <button type="button" class="chip" data-value="Захист">Захист</button>
+            <button type="button" class="chip" data-value="Презентація">Презентація</button>
+            <button type="button" class="chip" data-value="Розібратися для себе">Розібратися для себе</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="time-value-input">Скільки часу є</label>
+            <div class="time-picker">
+              <input
+                type="number"
+                id="time-value-input"
+                min="1"
+                max="365"
+                value="1"
+              />
+              <div id="time-unit-group" class="unit-group">
+                <button type="button" class="unit-btn" data-unit="хв">хв</button>
+                <button type="button" class="unit-btn" data-unit="год">год</button>
+                <button type="button" class="unit-btn active" data-unit="днів">днів</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Рівень</label>
+            <div id="level-group" class="segmented">
+              <button type="button" class="seg-btn active" data-value="Базовий">Базовий</button>
+              <button type="button" class="seg-btn" data-value="Впевнений">Впевнений</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="generate-btn" class="primary-btn">
+          Згенерувати підготовку
+        </button>
+      </form>
+
+      <div id="status-box" class="status-box hidden"></div>
+    </section>
+
+    <section id="result-section" class="result-section hidden">
+      <div class="result-header">
+        <h2 id="result-title">StudySprint</h2>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="plan">1. План</button>
+          <button type="button" class="tab-btn" data-tab="cards">2. Картки</button>
+          <button type="button" class="tab-btn" data-tab="quiz">3. Міні-тест</button>
+        </div>
+      </div>
+
+      <div id="tab-plan" class="tab-panel active">
+        <div class="card focus-card">
+          <h3>На що звернути увагу в першу чергу</h3>
+          <p id="first-focus-text" class="focus-single"></p>
+        </div>
+
+        <div class="card">
+          <h3>Кроки підготовки</h3>
+          <div id="steps-list" class="steps-list"></div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Прогрес виконання плану</span>
+              <strong id="progress-text">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div id="topic-complete-box" class="complete-box">
+              <button type="button" id="complete-topic-btn" class="primary-btn complete-btn">
+              Тема завершена ✓
+              </button>
+              <button type="button" id="next-topic-btn" class="secondary-btn">
+              Розібратись з іншою темою
+              </button>
+            </div>
+            <p id="topic-done-msg" class="done-banner hidden"></p>
+            </div>
+        </div>
+      </div>
+
+      <div id="tab-cards" class="tab-panel">
+        <div id="flashcards-list" class="cards-grid"></div>
+      </div>
+
+      <div id="tab-quiz" class="tab-panel">
+        <div class="card quiz-top-bar">
+          <div>
+            <h3>Перевірка знань</h3>
+            <p id="quiz-score" class="muted">Обери варіанти відповідей на питання нижче.</p>
+          </div>
+          <button type="button" id="retry-quiz-btn" class="secondary-btn">
+            Пройти ще раз
+          </button>
+        </div>
+        <div id="quiz-list" class="quiz-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
